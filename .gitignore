@@ -1,20 +1,38 @@
-# Compiled artifacts & Maven build output
+# Compiled Java & Maven artifacts
 target/
+*.class
 *.jar
 *.war
 *.ear
-*.class
+build/
 
-# Local uploads & runtime logs
-uploads/
-*.log
+# Frontend / Node build artifacts
+node_modules/
+dist/
 
-# IDE & OS files
+# IDE & Editor configuration / temporary files
 .idea/
 *.iml
 .vscode/
-.settings/
 .classpath
 .project
+.settings/
+*.swp
+*.swo
+*.tmp
+*.bak
+*~
+
+# Environment & Local Secrets
+.env
+.env.*
+application-local.properties
+src/main/resources/application-local.properties
+
+# Local runtime uploads & logs
+uploads/
+*.log
+
+# OS metadata
 .DS_Store
 Thumbs.db

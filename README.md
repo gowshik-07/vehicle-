@@ -1,167 +1,276 @@
-# DRIVEON — Vehicle Rental & Fleet Management System
+# DRIVEON – Vehicle Rental & Fleet Management System
 
-**Tagline:** *"Find Your Ride. Drive Your Journey."*
+> **"Find Your Ride. Drive Your Journey."**
 
-DRIVEON is a full-stack, object-oriented **Vehicle Rental & Fleet Management System** built as a college OOPS mini project using **Java 17, Spring Boot 3, Spring Security (JWT + BCrypt), Spring Data JPA, MySQL, Maven, HTML5, CSS3, Bootstrap 5, Chart.js, and Vanilla JavaScript**.
+A full-stack, object-oriented **Vehicle Rental & Fleet Management System** built with **Java 17, Spring Boot, Spring Security, Spring Data JPA, MySQL, Maven, HTML5, CSS3, Bootstrap 5, Chart.js, and JavaScript**.
 
 ---
 
 ## 1. Project Overview
 
-DRIVEON enables customers to browse, search, filter, and rent **Cars, Scooters, Motorcycles, and Electric Vehicles (EVs)** on flexible **Hourly** and **Daily** pricing plans, while giving fleet administrators a secure dashboard to manage vehicles, customers, bookings, category-wise tariffs, odometer mileage logs, maintenance records, and downloadable CSV reports.
-
-### Key Highlights
-- **Customer Portal:** Home hero search, multi-filter Vehicle Explorer, Vehicle Details with gallery & booked-slot availability calendar, 4-step Booking Wizard with live server-side price calculation, Academic Payment Simulation (UPI / Card / Cash), printable/downloadable receipts, Customer Dashboard, and Profile management.
-- **Admin Console:** 7 KPI metrics, 4 interactive Chart.js visualizations (Monthly Revenue, Category Distribution, Booking Status, Vehicle Utilization), Vehicle CRUD + image upload, Customer management & account status control, Booking lifecycle actions (Confirm, Start, Complete with return odometer validation, Cancel), Fleet & Mileage servicing logs, Pricing Tariff manager, and CSV report exports.
-- **Strict Business Rules:** Double-booking prevention, overlapping customer booking prevention, past-date rejection, server-side pricing engine, automatic vehicle availability lock/release, and return odometer >= pickup odometer enforcement.
+**DRIVEON** is a real working web platform that lets customers browse, search, filter, and rent **Cars, Scooters, Motorcycles, and Electric Vehicles (EVs)** on flexible **hourly** and **daily** pricing tariffs. It also equips fleet administrators with a dedicated management console featuring real-time KPIs, interactive Chart.js analytics, booking lifecycle controls, odometer-based mileage tracking, maintenance logging, pricing rules, and CSV report exports.
 
 ---
 
-## 2. Technologies Used
+## 2. Problem Statement
+
+Traditional vehicle rental operations rely on manual ledgers or disconnected spreadsheets, resulting in:
+- Double-booked vehicles and overlapping customer reservations.
+- Inconsistent manual fare calculations and unclear security deposit tracking.
+- Lack of odometer verification and missed periodic vehicle servicing.
+- Limited visibility into fleet utilization, category performance, and monthly revenue.
+
+---
+
+## 3. Project Objectives
+
+- Build a real, database-persisted multi-category vehicle rental web application using **Java Spring Boot** and **MySQL**.
+- Apply the **four pillars of Object-Oriented Programming (Encapsulation, Inheritance, Polymorphism, Abstraction)** directly inside production business logic rather than as isolated examples.
+- Enforce server-side pricing calculations and strict booking rules (no past-date bookings, no double booking, automatic availability updates).
+- Provide role-based access control (`CUSTOMER` and `ADMIN`) with BCrypt password hashing and JWT authentication.
+- Track vehicle odometer distance travelled and maintenance status upon rental completion.
+
+---
+
+## 4. Features
+
+### Customer-Facing Platform
+- **Home Page (`index.html`):** Navigation bar, hero search (category + pickup/return date & time), featured fleet cards, Why Choose Us, How It Works, testimonials, and footer.
+- **Vehicle Explorer (`vehicles.html`):** Search by brand/model and filter by category (`CAR`, `SCOOTER`, `MOTORCYCLE`, `ELECTRIC_VEHICLE`), fuel type, rental mode (`HOURLY` / `DAILY`), price range, availability, and brand. Displays partially masked registration numbers (`KA01****521`) for privacy.
+- **Vehicle Details (`vehicle-details.html`):** Image gallery switcher, specifications, mileage (`km/l` or `km/charge`), hourly/daily tariffs, refundable security deposit, upcoming booked-slot availability calendar, rental conditions, and customer reviews.
+- **Booking & Server-Side Pricing (`booking.html`):** Guided 4-step booking flow with live server-calculated breakdown (`POST /api/pricing/calculate`), academic payment simulation (`UPI`, `CREDIT_CARD`, `DEBIT_CARD`, `CASH`), and downloadable/printable confirmation receipt.
+- **Customer Dashboard (`customer-dashboard.html`):** View/edit profile, manage upcoming/active/completed/cancelled bookings, cancel eligible bookings with confirmation dialog, pay pending bookings, view payment history, and download receipts.
+
+### Admin Console (`admin-dashboard.html`)
+- **Overview & Charts:** 7 KPI cards (Total Vehicles, Available, Rented, Customers, Bookings, Active Rentals, Total Revenue) and 4 Chart.js visualizations (Monthly Revenue, Category Distribution, Booking Statistics, Vehicle Utilization).
+- **Vehicle Management:** Add, edit, safely delete vehicles, upload vehicle images, and update tariffs/availability.
+- **Booking Management:** Search by booking code, filter by status, confirm pending bookings, start rentals, complete rentals with return odometer verification, and cancel bookings.
+- **Fleet & Mileage Tracking:** Track previous/current odometer, total distance travelled, mark vehicles `UNDER_MAINTENANCE` / `OPERATIONAL`, and record servicing logs.
+- **Customer Management:** Search customers, view individual booking history, and activate/deactivate customer accounts.
+- **Pricing Management:** Update category-wise hourly rate, daily rate, security deposit, discount %, additional fee, and late fee, with optional fleet sync.
+- **Reports & CSV Export:** View category, monthly, and customer reports and download CSV files (`bookings`, `vehicles`, `customers`, `revenue`).
+
+---
+
+## 5. Technologies Used
 
 | Layer | Technology |
 | :--- | :--- |
-| **Backend** | Java 17, Spring Boot 3.3.5, Spring Web MVC, Spring Data JPA (Hibernate), Spring Security, Bean Validation |
+| **Language & Runtime** | Java 17 |
+| **Backend Framework** | Spring Boot 3.3.5 (Spring Web, Spring Data JPA, Spring Security, Bean Validation) |
 | **Authentication** | Stateless JWT (`jjwt 0.12.6`) + BCrypt Password Hashing |
-| **Database** | MySQL 8.4 (Normalized 10-table schema) |
-| **Frontend** | HTML5, CSS3, Bootstrap 5.3, Bootstrap Icons, Chart.js 4.4, Vanilla JavaScript |
+| **Database** | MySQL 8.x |
 | **Build Tool** | Apache Maven |
+| **Frontend** | HTML5, CSS3, Bootstrap 5.3, Bootstrap Icons, Chart.js 4.4, Vanilla JavaScript |
 
 ---
 
-## 3. OOPS Concepts Demonstrated (Integrated into Live Business Logic)
+## 6. Java OOPS Concepts Implemented
 
-1. **Encapsulation**
-   - All domain entities (`User`, `Customer`, `Admin`, `Vehicle`, `Booking`, `Payment`, `Pricing`, `MaintenanceRecord`) store state in `private` fields with domain validation inside setters (e.g., email regex checks, 10-digit phone checks, positive tariff checks, non-decreasing odometer validation).
-2. **Inheritance**
-   - `Customer extends User` and `Admin extends User` mapped via `@Inheritance(strategy = InheritanceType.JOINED)` across `users`, `customers`, and `admins` tables.
-   - `Car`, `Scooter`, `Motorcycle`, and `ElectricVehicle` extend abstract `Vehicle` mapped via `@Inheritance(strategy = InheritanceType.SINGLE_TABLE)`.
-3. **Abstraction**
-   - `Vehicle` is an `abstract class` defining abstract contracts (`getVehicleCategory()`, `getCategoryDisplayName()`, `getSpecificationSummary()`, `getDefaultServiceIntervalKm()`).
-   - `Rental` is a Java `interface` (`calculateRentalCost()`, `calculateDuration()`) implemented by `Booking`.
-4. **Polymorphism**
-   - **Method Overriding:** Subclasses override `getCategoryDisplayName()`, `getSpecificationSummary()`, `getMileageUnitLabel()` (`km/charge` for EVs vs `km/l` for fuel vehicles), and `User.getDisplayRoleLabel()`.
-   - **Method Overloading:** `PricingEngine` overloads `calculateHourlyPrice(...)`, `calculateDailyPrice(...)`, and `calculateFinalAmount(...)`.
-   - **Polymorphic Dispatch:** `FleetManager` and `RentalService` operate on base `Vehicle` references while instantiating and persisting concrete `Car`, `Scooter`, `Motorcycle`, and `ElectricVehicle` instances.
-
-### Core Classes Implemented
-- `com.driveon.entity.User` (Base Class)
-- `com.driveon.entity.Customer` (extends `User`)
-- `com.driveon.entity.Admin` (extends `User`)
-- `com.driveon.entity.Vehicle` (Abstract Class)
-- `com.driveon.entity.Car`, `Scooter`, `Motorcycle`, `ElectricVehicle` (extend `Vehicle`)
-- `com.driveon.model.Rental` (Interface)
-- `com.driveon.entity.Booking` (implements `Rental`)
-- `com.driveon.entity.Payment`
-- `com.driveon.entity.MaintenanceRecord`
-- `com.driveon.service.FleetManager`
-- `com.driveon.service.RentalService`
-- `com.driveon.service.PricingEngine`
+| OOPS Pillar | Implementation in DRIVEON |
+| :--- | :--- |
+| **Encapsulation** | Private fields with domain validation inside setters across `User`, `Customer`, `Admin`, `Vehicle`, `Booking`, `Payment`, `Pricing`, and `MaintenanceRecord`. |
+| **Inheritance** | `Customer extends User` and `Admin extends User` (`@Inheritance(strategy = InheritanceType.JOINED)`). `Car`, `Scooter`, `Motorcycle`, and `ElectricVehicle` extend abstract `Vehicle` (`@Inheritance(strategy = InheritanceType.SINGLE_TABLE)`). |
+| **Abstraction** | Abstract `Vehicle` class defines abstract contracts (`getVehicleCategory()`, `getCategoryDisplayName()`, `getSpecificationSummary()`, `getDefaultServiceIntervalKm()`). `Rental` interface (`calculateRentalCost()`, `calculateDuration()`) is implemented by `Booking`. |
+| **Polymorphism** | **Method Overriding:** Subclasses override `getCategoryDisplayName()`, `getSpecificationSummary()`, `getMileageUnitLabel()`, and `User.getDisplayRoleLabel()`. **Method Overloading:** `PricingEngine` overloads `calculateHourlyPrice(...)`, `calculateDailyPrice(...)`, and `calculateFinalAmount(...)`. **Polymorphic Dispatch:** `FleetManager` and `RentalService` operate on `Vehicle` references across all 4 vehicle types. |
 
 ---
 
-## 4. Database Configuration
+## 7. System Architecture
 
-MySQL database `driveon_db` contains 10 normalized tables (see [schema.sql](src/main/resources/schema.sql)):
-`users`, `customers`, `admins`, `vehicles`, `bookings`, `payments`, `rental_history`, `maintenance_records`, `pricing`, `reviews`.
+DRIVEON follows a layered **Model-View-Controller (MVC) + Service-Repository** architecture:
 
-Default configuration in `src/main/resources/application.properties`:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/driveon_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
-spring.datasource.username=${DB_USERNAME:root}
-spring.datasource.password=${DB_PASSWORD:root}
+```text
+Browser (HTML5 / CSS3 / Bootstrap 5 / JS)
+   │  REST (JSON + JWT Bearer Token)
+   ▼
+Spring Security Filter Chain (JwtAuthenticationFilter + BCrypt + RBAC)
+   │
+   ▼
+REST Controllers (Auth, Vehicle, Pricing, Booking, Payment, Profile, Admin)
+   │
+   ▼
+Business Services (FleetManager, RentalService, PricingEngine, PaymentService, MileageService, AdminService, ReportService)
+   │
+   ▼
+Spring Data JPA Repositories (Hibernate ORM)
+   │
+   ▼
+MySQL Database (driveon_db - 10 Normalized Tables)
 ```
 
 ---
 
-## 5. How to Run the Application
+## 8. Database Design
 
-### Option A: One-Command Launch (Windows PowerShell)
-If MySQL and Java/Maven are installed (or placed in `%USERPROFILE%\.driveon-tools`), run:
+MySQL database `driveon_db` uses 10 normalized tables defined in [database/schema.sql](database/schema.sql):
+
+| Table | Purpose |
+| :--- | :--- |
+| `users` | Base user credentials (`user_id`, `email`, `password_hash`, `role`, `active`) |
+| `customers` | Customer subtype linked to `users` (`driving_license`, `address`) |
+| `admins` | Admin subtype linked to `users` (`admin_role`) |
+| `vehicles` | Polymorphic vehicle catalog (`CAR`, `SCOOTER`, `MOTORCYCLE`, `ELECTRIC_VEHICLE`) & odometer telemetry |
+| `pricing` | Category-wise hourly/daily tariffs, security deposits, discounts & additional fees |
+| `bookings` | Rental bookings, duration units, server-calculated amounts, status & odometer readings |
+| `payments` | Academic payment simulation records (`transaction_id`, `payment_method`, `payment_status`) |
+| `rental_history` | Completed trip distance logs (`pickup_odometer`, `return_odometer`, `distance_travelled`) |
+| `maintenance_records` | Vehicle servicing logs (`service_date`, `service_cost`, `description`) |
+| `reviews` | Customer ratings (1–5) and reviews per vehicle |
+
+---
+
+## 9. Project Folder Structure
+
+```text
+driveon-vehicle-rental-system/
+├── database/
+│   ├── schema.sql
+│   └── data.sql
+├── screenshots/
+│   ├── mobile-vehicle-explorer.png
+│   └── README.md
+├── src/
+│   ├── main/
+│   │   ├── java/com/driveon/
+│   │   │   ├── config/          # DataSeeder, WebConfig
+│   │   │   ├── controller/      # REST API controllers
+│   │   │   ├── dto/             # Request & response DTOs
+│   │   │   ├── entity/          # JPA OOPS entity hierarchy
+│   │   │   ├── exception/       # Custom exceptions & GlobalExceptionHandler
+│   │   │   ├── model/           # Rental interface, PriceBreakdown, enums
+│   │   │   ├── repository/      # Spring Data JPA repositories
+│   │   │   ├── security/        # JWT provider, filter & SecurityConfig
+│   │   │   ├── service/         # FleetManager, RentalService, PricingEngine, etc.
+│   │   │   └── DriveOnApplication.java
+│   │   └── resources/
+│   │       ├── static/          # HTML5, CSS3, JS, SVG vehicle assets
+│   │       ├── application.properties
+│   │       ├── application.properties.example
+│   │       ├── data.sql
+│   │       └── schema.sql
+│   └── test/
+│       └── java/com/driveon/
+│           └── DriveOnIntegrationTests.java
+├── .gitignore
+├── application.properties.example
+├── pom.xml
+├── start-driveon.ps1
+└── README.md
+```
+
+---
+
+## 10. Installation Instructions
+
+### Prerequisites
+- **Java Development Kit (JDK) 17+**
+- **Apache Maven 3.8+**
+- **MySQL Server 8.x**
+- **Git**
+
+### Clone the Repository
+```bash
+git clone https://github.com/gowshik-07/vehicle-.git
+cd vehicle-
+```
+
+---
+
+## 11. MySQL Configuration
+
+1. Start your MySQL Server on port `3306`.
+2. Create the database (or let Hibernate create it automatically via `createDatabaseIfNotExist=true`):
+   ```sql
+   CREATE DATABASE IF NOT EXISTS driveon_db;
+   ```
+3. Configure your local credentials securely using **either**:
+   - **Option 1 (Environment Variables):**
+     ```bash
+     export DB_USERNAME=your_mysql_username
+     export DB_PASSWORD=your_mysql_password
+     export JWT_SECRET=replace_with_a_strong_random_secret_at_least_32_characters_long
+     ```
+   - **Option 2 (Local Properties File — Gitignored):**
+     Copy `application.properties.example` to `src/main/resources/application-local.properties` and fill in your local values:
+     ```properties
+     DB_USERNAME=your_mysql_username
+     DB_PASSWORD=your_mysql_password
+     JWT_SECRET=replace_with_a_strong_random_secret_at_least_32_characters_long
+     ```
+
+---
+
+## 12. How to Run the Spring Boot Backend
+
+Run tests and start the Spring Boot server via Maven:
+
+```bash
+mvn test
+mvn spring-boot:run
+```
+
+On Windows PowerShell (when using local tools), you can also run:
 ```powershell
 .\start-driveon.ps1
 ```
 
-### Option B: Standard Maven + MySQL Setup
-1. Ensure **Java 17+**, **Maven 3.8+**, and **MySQL 8.x** are installed and MySQL is running on port `3306`.
-2. Update `DB_USERNAME` / `DB_PASSWORD` environment variables (or `application.properties`) if your MySQL credentials differ from `root` / `root`.
-3. Run the application:
-   ```bash
-   mvn spring-boot:run
-   ```
-4. Open your browser at:
-   **http://localhost:8080/index.html**
-
-On first startup, `DataSeeder` automatically populates category pricing, 12 sample vehicles (3 Cars, 3 Scooters, 3 Motorcycles, 3 EVs), sample customers, an admin account, completed bookings, payment logs, maintenance records, and reviews.
+The backend API and static web server will start at **`http://localhost:8080`**. On first startup, `DataSeeder` automatically populates category pricing, 12 sample vehicles, demo users, sample completed bookings, payments, maintenance logs, and reviews.
 
 ---
 
-## 6. Sample Login Credentials (Local Academic Demo Only)
+## 13. How to Run the Frontend
 
-> **Security Notice:** These credentials are seeded strictly for local college project demonstration. Always change default passwords and override `JWT_SECRET` before any non-local or production deployment.
+The frontend (`HTML5`, `CSS3`, `Bootstrap 5`, `Chart.js`, `JavaScript`) is served directly by Spring Boot from `src/main/resources/static/`:
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@driveon.com` | `Admin@123` |
-| **Customer 1** | `aarav@driveon.com` | `Customer@123` |
-| **Customer 2** | `priya@driveon.com` | `Customer@123` |
-
----
-
-## 7. REST API Endpoints
-
-### Authentication & Profile
-- `POST /api/auth/register` — Register a new customer (BCrypt hashed password + JWT)
-- `POST /api/auth/login` — Authenticate customer or admin
-- `GET /api/profile` — Get current user profile (Authenticated)
-- `PUT /api/profile` — Update customer profile (Authenticated)
-
-### Vehicles & Pricing (Public Read)
-- `GET /api/vehicles` — List & filter vehicles (`category`, `fuelType`, `brand`, `availability`, `minPrice`, `maxPrice`, `minHourly`, `maxHourly`, `search`)
-- `GET /api/vehicles/{id}` — Vehicle details & masked registration
-- `GET /api/vehicles/{id}/slots` — Upcoming booked slots for availability calendar
-- `GET /api/vehicles/{id}/reviews` — Vehicle reviews
-- `POST /api/vehicles/{id}/reviews` — Submit review (Authenticated Customer)
-- `GET /api/pricing` — Category tariffs
-- `POST /api/pricing/calculate` — Server-side rental price breakdown
-
-### Bookings & Payments (Authenticated Customer)
-- `POST /api/bookings` — Create booking (enforces double-booking & date rules)
-- `GET /api/bookings/my` — Customer's bookings
-- `GET /api/bookings/{id}` — Booking details (owner or admin only)
-- `PUT /api/bookings/{id}/cancel` — Cancel booking & release vehicle
-- `POST /api/payments` — Simulated payment (`UPI`, `CREDIT_CARD`, `DEBIT_CARD`, `CASH`)
-- `GET /api/payments/my` — Customer payment history
-- `GET /api/payments/{id}` — Payment receipt details
-
-### Admin Console (`ROLE_ADMIN` Required)
-- `GET /api/admin/dashboard` — KPIs & chart datasets
-- `GET /api/admin/vehicles` — Full fleet list (unmasked registration numbers)
-- `POST /api/admin/vehicles` — Add vehicle (`CAR`, `SCOOTER`, `MOTORCYCLE`, `ELECTRIC_VEHICLE`)
-- `PUT /api/admin/vehicles/{id}` — Update vehicle
-- `DELETE /api/admin/vehicles/{id}` — Safe delete vehicle
-- `POST /api/admin/vehicles/{id}/image` — Upload vehicle image
-- `GET /api/admin/bookings` — Filter/search all bookings
-- `PUT /api/admin/bookings/{id}/confirm` | `start` | `cancel` — Manage booking lifecycle
-- `POST /api/admin/rentals/{id}/return` — Complete rental, record return odometer & update mileage
-- `GET /api/admin/vehicles/{id}/mileage` — Odometer, trip mileage & service history
-- `PUT /api/admin/vehicles/{id}/odometer` — Update odometer reading
-- `PUT /api/admin/vehicles/{id}/maintenance-status` — Set `OPERATIONAL` / `UNDER_MAINTENANCE`
-- `POST /api/admin/vehicles/{id}/maintenance` — Record servicing log
-- `GET /api/admin/customers` — Search & list customers
-- `GET /api/admin/customers/{id}/bookings` — View customer booking history
-- `PUT /api/admin/customers/{id}/status` — Activate/deactivate account
-- `PUT /api/admin/pricing/{category}` — Update category tariffs & sync fleet
-- `GET /api/admin/reports` — Revenue, monthly, category, utilization & customer reports
-- `GET /api/admin/reports/csv?type=bookings|vehicles|customers|revenue` — Export CSV report
+- **Home Page:** `http://localhost:8080/index.html`
+- **Explore Vehicles:** `http://localhost:8080/vehicles.html`
+- **Vehicle Details:** `http://localhost:8080/vehicle-details.html?id=1`
+- **Booking Wizard:** `http://localhost:8080/booking.html`
+- **Login / Register:** `http://localhost:8080/login.html` | `http://localhost:8080/register.html`
+- **Customer Dashboard:** `http://localhost:8080/customer-dashboard.html`
+- **Admin Dashboard:** `http://localhost:8080/admin-dashboard.html`
 
 ---
 
-## 8. Project Screenshots & UI Pages
+## 14. Sample Login Instructions (Safe Demo Credentials)
 
-- **Home Page (`/index.html`):** Dark-navy & electric-cyan hero with date/category search bar, featured fleet cards, Why Choose Us, How It Works, and customer testimonials.
-- **Vehicle Explorer (`/vehicles.html`):** Live search & multi-attribute filtering across Cars, Scooters, Motorcycles, and EVs.
-- **Vehicle Details (`/vehicle-details.html`):** Gallery viewer, specifications, tariff cards, booked-slot availability calendar, and reviews.
-- **Booking & Payment Simulation (`/booking.html`):** 4-step guided booking wizard with live server price breakdown, simulated gateway, and downloadable receipt.
-- **Customer Dashboard (`/customer-dashboard.html`):** Upcoming/active/completed tabs, payment history, receipt downloads, and profile editor.
-- **Admin Dashboard (`/admin-dashboard.html`):** 7 KPI cards, 4 interactive Chart.js analytics charts, and complete Fleet/Mileage/Booking/Customer/Pricing/CSV management.
+> **Security Note:** The seeded demo accounts below are intended **strictly for local academic demonstration**. Change all default passwords and rotate `JWT_SECRET` before deploying to any shared or production environment.
+
+| Role | Demo Email | Demo Password | Access |
+| :--- | :--- | :--- | :--- |
+| **Administrator** | `admin@driveon.com` | `Admin@123` | Full Admin Console, Fleet, Pricing, Mileage & Reports |
+| **Customer 1** | `aarav@driveon.com` | `Customer@123` | Customer Booking, Payment Simulation & Dashboard |
+| **Customer 2** | `priya@driveon.com` | `Customer@123` | Customer Booking, Payment Simulation & Dashboard |
+
+You can also click **Demo Customer** or **Demo Admin** on `/login.html` or register a brand-new customer account via `/register.html`.
+
+---
+
+## 15. Screenshots
+
+Live responsive captures are stored in the [`screenshots/`](screenshots/) directory:
+
+![DRIVEON Mobile Vehicle Explorer](screenshots/mobile-vehicle-explorer.png)
+
+*Responsive mobile view (`390×844`) of the DRIVEON Vehicle Explorer (`/vehicles.html`).*
+
+---
+
+## 16. Future Enhancements
+
+- Real payment gateway integration (Razorpay / Stripe webhooks) replacing academic simulation.
+- Automated email/SMS booking confirmations and return reminders.
+- GPS telemetry & geofencing integration for live fleet location tracking.
+- Digital KYC & driving licence OCR verification during customer onboarding.
+- Multi-branch hub pickup/drop-off support and dynamic surge pricing.
+
+---
+
+## 17. Author Information
+
+- **Author:** `[Your Name]`
+- **Roll Number / Student ID:** `[Your Roll Number]`
+- **Course / Project:** Object-Oriented Programming (OOPS) Mini Project
+- **Institution:** `[Your College / University Name]`
+- **GitHub:** `https://github.com/gowshik-07/vehicle-`
