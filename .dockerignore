@@ -1,0 +1,11 @@
+target/
+.git/
+.gitignore
+uploads/
+*.log
+.idea/
+.vscode/
+screenshots/
+src/main/resources/application-local.properties
+application-local.properties
+.env

@@ -231,6 +231,15 @@ The frontend (`HTML5`, `CSS3`, `Bootstrap 5`, `Chart.js`, `JavaScript`) is serve
 - **Customer Dashboard:** `http://localhost:8080/customer-dashboard.html`
 - **Admin Dashboard:** `http://localhost:8080/admin-dashboard.html`
 
+### Deploying Full-Stack (Java + MySQL) to Railway
+
+This repository includes a multi-stage [`Dockerfile`](Dockerfile) and [`railway.json`](railway.json) for one-click cloud deployment from GitHub:
+
+1. Create a new project in **Railway** and add a **MySQL** database service.
+2. Add a service from GitHub (`https://github.com/gowshik-07/vehicle-`) — Railway detects `Dockerfile` and `railway.json` automatically.
+3. In the Spring Boot service **Variables** tab, link the MySQL reference variables (`MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`) and set a strong `JWT_SECRET` (at least 32 characters).
+4. Generate a public domain in Railway **Settings -> Networking** to access the live full-stack application.
+
 ---
 
 ## 14. Sample Login Instructions (Safe Demo Credentials)
