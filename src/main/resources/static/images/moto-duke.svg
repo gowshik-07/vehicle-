@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0b1120"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <path d="M110 284 H530" stroke="#f97316" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="185" cy="244" r="42" fill="#0f172a" stroke="#f97316" stroke-width="5"/><circle cx="185" cy="244" r="18" fill="#1e293b"/>
+  <circle cx="455" cy="244" r="42" fill="#0f172a" stroke="#f97316" stroke-width="5"/><circle cx="455" cy="244" r="18" fill="#1e293b"/>
+  <path d="M185 244 L270 218 L356 180 L455 244" stroke="#fb923c" stroke-width="5"/>
+  <path d="M276 164 L366 148 L404 182 L320 202 Z" fill="#ea580c" stroke="#fdba74" stroke-width="2"/>
+  <path d="M168 158 L276 184 L268 200 L162 172 Z" fill="#0f172a" stroke="#f97316" stroke-width="2"/>
+  <line x1="384" y1="140" x2="455" y2="244" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <path d="M402 152 L428 164 L414 180 L394 170 Z" fill="#00d4ff"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • NAKED SPORT 250</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">KTM Duke 250</text>
+</svg>

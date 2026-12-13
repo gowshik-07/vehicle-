@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09152b"/>
+      <stop offset="100%" stop-color="#172a4f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <ellipse cx="320" cy="255" rx="250" ry="65" fill="url(#glow)"/>
+  <path d="M90 278 H550" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Executive Sedan Silhouette -->
+  <path d="M108 228 L138 192 Q180 144 252 142 L356 142 Q418 144 468 184 L524 198 Q540 206 540 228 L540 248 Q540 256 524 256 L484 256 A40 40 0 0 0 404 256 L236 256 A40 40 0 0 0 156 256 L118 256 Q106 256 106 240 Z" fill="#e2e8f0" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M210 152 L352 152 Q398 154 434 184 L182 184 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="1.5"/>
+  <line x1="292" y1="152" x2="292" y2="184" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M512 204 L538 208 L532 220 L506 215 Z" fill="#00d4ff"/>
+  <circle cx="196" cy="256" r="34" fill="#0b1224" stroke="#64748b" stroke-width="5"/>
+  <circle cx="196" cy="256" r="16" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="444" cy="256" r="34" fill="#0b1224" stroke="#64748b" stroke-width="5"/>
+  <circle cx="444" cy="256" r="16" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • HYBRID SEDAN</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Honda City ZX e:HEV</text>
+</svg>

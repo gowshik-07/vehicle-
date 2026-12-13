@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1128"/>
+      <stop offset="100%" stop-color="#1b3054"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <path d="M120 284 H520" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="205" cy="250" r="32" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="205" cy="250" r="14" fill="#cbd5e1"/>
+  <circle cx="430" cy="250" r="32" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="430" cy="250" r="14" fill="#cbd5e1"/>
+  <path d="M180 232 Q195 186 250 184 L312 184 L318 238 L220 244 Z" fill="#cbd5e1" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M235 184 L310 184 L302 170 L240 172 Z" fill="#1e293b"/>
+  <path d="M318 238 L372 238 L398 140 L378 136 L360 220 L318 220 Z" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M385 138 L428 190 L428 242 L398 242 L386 168 Z" fill="#cbd5e1" stroke="#00d4ff" stroke-width="2.5"/>
+  <circle cx="412" cy="162" r="10" fill="#00d4ff"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • COMMUTER 125</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Suzuki Access 125</text>
+</svg>

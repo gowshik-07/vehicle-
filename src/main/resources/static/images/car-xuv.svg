@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070e20"/>
+      <stop offset="100%" stop-color="#15284c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <ellipse cx="320" cy="255" rx="260" ry="70" fill="url(#glow)"/>
+  <path d="M85 280 H555" stroke="#0ea5e9" stroke-opacity="0.3" stroke-width="2"/>
+  <!-- 7-Seater SUV -->
+  <path d="M105 224 L126 154 Q142 130 198 128 L392 128 Q442 130 484 170 L528 186 Q546 196 546 226 L546 248 Q546 256 528 256 L490 256 A44 44 0 0 0 402 256 L234 256 A44 44 0 0 0 146 256 L114 256 Q100 256 100 240 Z" fill="#172554" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M168 142 L384 142 Q422 144 456 178 L150 178 Z" fill="#0b1120" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="256" y1="142" x2="256" y2="178" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="348" y1="142" x2="348" y2="178" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M518 196 L544 202 L538 214 L512 210 Z" fill="#00d4ff"/>
+  <circle cx="190" cy="256" r="38" fill="#090f1d" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="190" cy="256" r="19" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="446" cy="256" r="38" fill="#090f1d" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="446" cy="256" r="19" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • 7-SEATER SUV</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Mahindra XUV700 AX7</text>
+</svg>

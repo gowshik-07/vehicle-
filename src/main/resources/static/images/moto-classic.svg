@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#091124"/><stop offset="100%" stop-color="#1d2842"/></linearGradient></defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <path d="M110 284 H530" stroke="#00d4ff" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="185" cy="244" r="42" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/><circle cx="185" cy="244" r="18" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="455" cy="244" r="42" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/><circle cx="455" cy="244" r="18" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M185 244 L255 210 L355 186 L455 244" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M275 170 Q330 144 384 176 L372 198 L280 198 Z" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+  <path d="M185 186 L275 186 L265 204 L185 202 Z" fill="#1e293b" stroke="#00d4ff" stroke-width="1.5"/>
+  <line x1="382" y1="142" x2="455" y2="244" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="412" cy="156" r="16" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • CRUISER 350CC</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Royal Enfield Classic 350</text>
+</svg>

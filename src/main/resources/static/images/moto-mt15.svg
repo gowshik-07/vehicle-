@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#071022"/><stop offset="100%" stop-color="#13294b"/></linearGradient></defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <path d="M110 284 H530" stroke="#00d4ff" stroke-opacity="0.3" stroke-width="2"/>
+  <circle cx="185" cy="244" r="42" fill="#0f172a" stroke="#00d4ff" stroke-width="5"/><circle cx="185" cy="244" r="18" fill="#1e293b"/>
+  <circle cx="455" cy="244" r="42" fill="#0f172a" stroke="#00d4ff" stroke-width="5"/><circle cx="455" cy="244" r="18" fill="#1e293b"/>
+  <path d="M185 244 L268 220 L358 182 L455 244" stroke="#38bdf8" stroke-width="5"/>
+  <path d="M276 164 L366 150 L402 184 L322 204 Z" fill="#0284c7" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M172 162 L276 184 L268 200 L166 176 Z" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <line x1="384" y1="142" x2="455" y2="244" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M402 152 L428 164 L414 180 L394 170 Z" fill="#00d4ff"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • STREETFIGHTER</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Yamaha MT-15 V2</text>
+</svg>

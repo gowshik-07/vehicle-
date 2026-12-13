@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIVEON | Find Your Ride. Drive Your Journey.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="hero-pill">
+                        <i class="bi bi-shield-check"></i> Smart Fleet Mobility • Cars, Two-Wheelers &amp; EVs
+                    </div>
+                    <h1 class="hero-title mb-3">
+                        Find Your Ride.<br><span class="text-accent">Drive Your Journey.</span>
+                    </h1>
+                    <p class="lead text-white-50 mb-4" style="max-width: 580px;">
+                        Book well-maintained Cars, City Scooters, Touring Motorcycles, and Zero-Emission EVs on flexible hourly or daily tariffs with instant confirmation.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="/vehicles.html" class="btn btn-cyan btn-lg px-4">
+                            <i class="bi bi-compass me-2"></i>Explore Fleet
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline-cyan btn-lg px-4">
+                            How It Works
+                        </a>
+                    </div>
+                    <div class="row g-3 mt-4 pt-2">
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold text-info">12+</div>
+                            <div class="small text-white-50">Verified Vehicles</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold text-info">₹40/hr</div>
+                            <div class="small text-white-50">Starting Tariff</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold text-info">24/7</div>
+                            <div class="small text-white-50">Roadside Support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="p-3 rounded-4" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(0,212,255,0.22);">
+                        <img src="/images/ev-nexon.svg" alt="DRIVEON Electric SUV" class="img-fluid rounded-4 shadow-lg mb-3">
+                        <div class="d-flex justify-content-between align-items-center px-2">
+                            <div>
+                                <div class="small text-info fw-bold">ELECTRIC FLEET HIGHLIGHT</div>
+                                <div class="fw-bold">Tata Nexon.ev Empowered</div>
+                            </div>
+                            <span class="badge bg-info text-dark fw-bold px-3 py-2 rounded-pill">₹200/hr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Card -->
+    <div class="container">
+        <div class="hero-search-card">
+            <form id="heroSearchForm" class="row g-3 align-items-end">
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label fw-semibold small text-secondary">Vehicle Category</label>
+                    <select class="form-select rounded-3" id="heroCategory">
+                        <option value="">All Categories</option>
+                        <option value="CAR">Cars &amp; SUVs (₹250/hr)</option>
+                        <option value="SCOOTER">Scooters (₹40/hr)</option>
+                        <option value="MOTORCYCLE">Motorcycles (₹80/hr)</option>
+                        <option value="ELECTRIC_VEHICLE">Electric Vehicles (₹200/hr)</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <label class="form-label fw-semibold small text-secondary">Pickup Date</label>
+                    <input type="date" class="form-control rounded-3" id="heroPickupDate" required>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <label class="form-label fw-semibold small text-secondary">Pickup Time</label>
+                    <input type="time" class="form-control rounded-3" id="heroPickupTime" required>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <label class="form-label fw-semibold small text-secondary">Return Date</label>
+                    <input type="date" class="form-control rounded-3" id="heroReturnDate" required>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <label class="form-label fw-semibold small text-secondary">Return Time</label>
+                    <input type="time" class="form-control rounded-3" id="heroReturnTime" required>
+                </div>
+                <div class="col-lg-1 col-md-6">
+                    <button type="submit" class="btn btn-cyan w-100 py-2" title="Search Vehicles">
+                        <i class="bi bi-search fs-5"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Featured Vehicles -->
+    <section class="py-5 mt-3">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+                <div>
+                    <span class="text-uppercase fw-bold small text-info">Curated Fleet</span>
+                    <h2 class="fw-bold mb-0">Featured Vehicles</h2>
+                </div>
+                <a href="/vehicles.html" class="btn btn-navy btn-sm">
+                    View All Vehicles <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="row g-4" id="featuredVehiclesGrid">
+                <div class="col-12 text-center py-5 text-secondary">Loading featured fleet...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="navy-section py-5" id="about">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold small text-info">Why Choose DRIVEON</span>
+                <h2 class="fw-bold mt-1">Built for Reliability, Transparency &amp; Speed</h2>
+                <p class="text-white-50 mx-auto" style="max-width: 620px;">
+                    Every vehicle in our fleet undergoes periodic odometer &amp; maintenance checks so your journey stays safe and predictable.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-clock-history"></i></div>
+                        <h5 class="fw-bold">Hourly &amp; Daily Tariffs</h5>
+                        <p class="small text-white-50 mb-0">Pay only for what you ride—from quick 1-hour city hops to multi-day road trips.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-ev-front"></i></div>
+                        <h5 class="fw-bold">EV-Ready Fleet</h5>
+                        <p class="small text-white-50 mb-0">Zero-emission electric SUVs and smart scooters with real-time range transparency.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-calculator"></i></div>
+                        <h5 class="fw-bold">Zero Hidden Charges</h5>
+                        <p class="small text-white-50 mb-0">Server-verified price breakdowns separating rental charges, fees, and refundable deposits.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-tools"></i></div>
+                        <h5 class="fw-bold">Serviced &amp; Tracked</h5>
+                        <p class="small text-white-50 mb-0">Odometer-verified trip logs and automated service alerts ensure peak mechanical health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5" id="how-it-works">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold small text-info">Simple 4-Step Process</span>
+                <h2 class="fw-bold mt-1">How DRIVEON Works</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="driveon-card p-4 h-100 text-center">
+                        <div class="badge bg-info text-dark rounded-pill px-3 py-2 mb-3 fw-bold">Step 01</div>
+                        <h5 class="fw-bold">Browse &amp; Filter</h5>
+                        <p class="small text-secondary mb-0">Pick from Cars, Scooters, Motorcycles, or EVs based on mileage, fuel, and budget.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="driveon-card p-4 h-100 text-center">
+                        <div class="badge bg-info text-dark rounded-pill px-3 py-2 mb-3 fw-bold">Step 02</div>
+                        <h5 class="fw-bold">Choose Schedule</h5>
+                        <p class="small text-secondary mb-0">Select hourly or daily mode with pickup &amp; return timestamps and instant price preview.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="driveon-card p-4 h-100 text-center">
+                        <div class="badge bg-info text-dark rounded-pill px-3 py-2 mb-3 fw-bold">Step 03</div>
+                        <h5 class="fw-bold">Confirm &amp; Pay</h5>
+                        <p class="small text-secondary mb-0">Complete simulated payment via UPI, Card, or Cash and receive an instant booking receipt.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="driveon-card p-4 h-100 text-center">
+                        <div class="badge bg-info text-dark rounded-pill px-3 py-2 mb-3 fw-bold">Step 04</div>
+                        <h5 class="fw-bold">Hit the Road</h5>
+                        <p class="small text-secondary mb-0">Pick up your verified vehicle and track your rental &amp; distance history in your dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-white border-top">
+        <div class="container py-2">
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold small text-info">Customer Stories</span>
+                <h2 class="fw-bold mt-1">Trusted by Daily Commuters &amp; Travelers</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="driveon-card p-4 h-100">
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small">"Booked the Hyundai Creta for a 2-day Coorg getaway. The price breakdown was crystal clear and pickup took under 5 minutes."</p>
+                        <div class="fw-bold mt-3">Aarav Sharma</div>
+                        <div class="small text-secondary">Bengaluru • Verified Customer</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="driveon-card p-4 h-100">
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small">"Renting the Tata Nexon.ev for my client meetings saved so much time. Clean cabin, great range, and instant digital receipt."</p>
+                        <div class="fw-bold mt-3">Priya Nair</div>
+                        <div class="small text-secondary">Mumbai • Verified Customer</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="driveon-card p-4 h-100">
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="text-secondary small">"The ₹40/hr scooter plan is unbeatable for quick campus and city errands. Always well-maintained and reliable."</p>
+                        <div class="fw-bold mt-3">Rohan Deshmukh</div>
+                        <div class="small text-secondary">Pune • Student Rider</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footerContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/home.js"></script>
+</body>
+</html>

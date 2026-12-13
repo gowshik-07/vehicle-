@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1128"/>
+      <stop offset="100%" stop-color="#142d4c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="66%" r="40%">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <ellipse cx="320" cy="265" rx="220" ry="55" fill="url(#glow)"/>
+  <path d="M120 284 H520" stroke="#00d4ff" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Scooter Silhouette -->
+  <circle cx="205" cy="250" r="32" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="205" cy="250" r="14" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="430" cy="250" r="32" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="430" cy="250" r="14" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M180 232 Q190 190 250 186 L310 186 L318 238 L225 245 Z" fill="#1d4ed8" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M235 186 L310 186 L300 172 L238 174 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <path d="M318 238 L372 238 L398 142 L378 138 L360 220 L318 220 Z" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M385 138 L428 190 L428 242 L398 242 L386 168 Z" fill="#1d4ed8" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M372 132 L404 128 L408 142 L374 144 Z" fill="#00d4ff"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • URBAN SCOOTER</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Honda Activa 6G</text>
+</svg>

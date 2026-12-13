@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#061428"/><stop offset="100%" stop-color="#113657"/></linearGradient></defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <path d="M90 278 H550" stroke="#00d4ff" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M116 226 L146 172 Q170 144 226 140 L376 138 Q428 140 470 176 L518 190 Q536 198 536 224 L536 246 Q536 254 520 254 L484 254 A40 40 0 0 0 404 254 L236 254 A40 40 0 0 0 156 254 L122 254 Q110 254 110 240 Z" fill="#f1f5f9" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M198 152 L368 150 Q408 150 442 182 L180 182 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="1.5"/>
+  <circle cx="196" cy="254" r="35" fill="#091526" stroke="#64748b" stroke-width="5"/><circle cx="196" cy="254" r="16" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="444" cy="254" r="35" fill="#091526" stroke="#64748b" stroke-width="5"/><circle cx="444" cy="254" r="16" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M578 44 L562 66 H574 L566 86 L588 60 H575 Z" fill="#00d4ff"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • ELECTRIC CROSSOVER</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">MG ZS EV Exclusive</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1128"/>
+      <stop offset="100%" stop-color="#132248"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <ellipse cx="320" cy="255" rx="250" ry="70" fill="url(#glow)"/>
+  <path d="M90 278 H550" stroke="#00d4ff" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- SUV Silhouette -->
+  <path d="M120 225 L145 170 Q165 142 215 138 L375 136 Q430 136 472 174 L518 188 Q536 196 536 222 L536 244 Q536 254 522 254 L486 254 A42 42 0 0 0 402 254 L238 254 A42 42 0 0 0 154 254 L126 254 Q114 254 114 240 Z" fill="#1e293b" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M196 150 L368 148 Q408 148 442 180 L178 180 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="295" y1="149" x2="295" y2="180" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M510 198 L534 202 L528 214 L506 210 Z" fill="#00d4ff"/>
+  <path d="M118 205 L134 202 L134 218 L118 216 Z" fill="#f43f5e"/>
+  <circle cx="196" cy="254" r="36" fill="#0b1224" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="196" cy="254" r="18" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="444" cy="254" r="36" fill="#0b1224" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="444" cy="254" r="18" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • COMPACT SUV</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Hyundai Creta SX</text>
+</svg>

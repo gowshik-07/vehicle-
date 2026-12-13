@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081024"/>
+      <stop offset="100%" stop-color="#192848"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <path d="M120 284 H520" stroke="#00d4ff" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="205" cy="250" r="32" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="205" cy="250" r="14" fill="#0ea5e9"/>
+  <circle cx="430" cy="250" r="32" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="430" cy="250" r="14" fill="#0ea5e9"/>
+  <path d="M178 232 L222 182 L318 182 L322 238 L215 245 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M230 182 L315 182 L305 168 L235 170 Z" fill="#334155"/>
+  <path d="M322 238 L374 238 L402 140 L382 136 L362 220 L322 220 Z" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M388 136 L436 188 L434 242 L400 242 L390 166 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>
+  <path d="M405 175 L432 188 L424 202 L400 190 Z" fill="#00d4ff"/>
+  <text x="36" y="48" fill="#00d4ff" font-family="Segoe UI, Arial" font-size="14" font-weight="700" letter-spacing="2">DRIVEON • SPORT SCOOTER</text>
+  <text x="36" y="76" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">TVS NTorq 125 Race</text>
+</svg>
